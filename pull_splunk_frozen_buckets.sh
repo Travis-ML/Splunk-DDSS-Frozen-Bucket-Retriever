@@ -38,9 +38,9 @@ set -euo pipefail
 # Config (override via env vars)
 # ---------------------------
 AWS_BIN="${AWS_BIN:-aws}"                         # path to aws binary
-BUCKET="${BUCKET:-}"                              # required: e.g. nychra2-...-splunkcloudfrozen
+BUCKET="${BUCKET:-}"                              # required: e.g. customer-...-splunkcloudfrozen
 BASE_PREFIX="${BASE_PREFIX:-}"                    # optional: prefix before index, e.g. "splunkcloudfrozen" or "archives/prod"
-INDEX_PREFIX="${INDEX_PREFIX:-}"                  # required: index name, e.g. main, dhs_iis
+INDEX_PREFIX="${INDEX_PREFIX:-}"                  # required: index name, e.g. main, abc_iis
 DEST_ROOT="${DEST_ROOT:-./downloaded_frozen}"     # local root folder
 MAX_KEYS="${MAX_KEYS:-1000}"                      # S3 max is 1000
 DRY_RUN="${DRY_RUN:-0}"                           # 1 = print actions, do nothing
@@ -61,11 +61,11 @@ Time formats accepted (UTC):
 Examples:
 
 1) No base prefix:
-  BUCKET="nychra2-..." INDEX_PREFIX="dhs_iis" DEST_ROOT="/splunkdata/thaw_staging" DRY_RUN=1 \\
+  BUCKET="customer-..." INDEX_PREFIX="abc_iis" DEST_ROOT="/splunkdata/thaw_staging" DRY_RUN=1 \\
   $0 "2025-06-01 00:00:00" "2025-11-30 23:59:59"
 
 2) With base prefix:
-  BUCKET="nychra2-..." BASE_PREFIX="splunkcloudfrozen" INDEX_PREFIX="dhs_iis" DEST_ROOT="/splunkdata/thaw_staging" DRY_RUN=1 \\
+  BUCKET="customer-..." BASE_PREFIX="splunkcloudfrozen" INDEX_PREFIX="abc_iis" DEST_ROOT="/splunkdata/thaw_staging" DRY_RUN=1 \\
   $0 "2025-06-01 00:00:00" "2025-11-30 23:59:59"
 
 Local output layout:
